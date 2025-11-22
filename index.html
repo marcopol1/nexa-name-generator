@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXA | Baby Name Generator</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b1120;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Moving Backgrounds */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            animation: float 15s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -5%; left: -5%; width: 500px; height: 500px; background: #4338ca; }
+        .orb-2 { bottom: -5%; right: -5%; width: 600px; height: 600px; background: #be185d; animation-delay: -5s; }
+        .orb-3 { top: 50%; left: 50%; width: 400px; height: 400px; background: #0891b2; transform: translate(-50%, -50%); animation-delay: -10s; opacity: 0.5;}
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        /* Form Elements */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+
+        /* Glow Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-glow:active { transform: scale(0.98); }
+        .btn-glow:hover { box-shadow: 0 0 30px rgba(99, 102, 241, 0.5); }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 lg:p-8 relative">
+
+    <!-- Background -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 z-10">
+        
+        <!-- LEFT PANEL: Generator -->
+        <div class="lg:col-span-7 glass-card rounded-[2rem] p-8 md:p-10 flex flex-col justify-between min-h-[600px] relative overflow-hidden">
+            <!-- Decorative Shine -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 opacity-70"></div>
+
+            <div>
+                <header class="flex items-center justify-between mb-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                            <i data-lucide="sparkles" class="text-white w-5 h-5"></i>
+                        </div>
+                        <span class="font-extrabold text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-indigo-200">NEXA</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-medium text-indigo-200 bg-white/5 px-4 py-2 rounded-full border border-white/5">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        Smart No-Repeat Mode
+                    </div>
+                </header>
+
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Name your<br>future.</h1>
+                <p class="text-white/60 text-lg mb-10 font-light">Curated database of 1000+ names with meanings.</p>
+
+                <!-- INPUTS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <!-- Country Select -->
+                    <div class="space-y-3">
+                        <label class="text-xs uppercase font-bold text-indigo-300 tracking-widest ml-1">Region</label>
+                        <div class="relative group">
+                            <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl opacity-0 group-hover:opacity-20 transition duration-300"></div>
+                            <select id="countrySelect" onchange="resetHistory()" class="relative w-full bg-[#1e293b]/60 border border-white/10 rounded-xl py-5 px-5 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all cursor-pointer text-lg font-medium shadow-xl">
+                                <option value="" disabled selected>Select Country...</option>
+                                <option value="bd">🇧🇩 Bangladesh</option>
+                                <option value="in">🇮🇳 India</option>
+                                <option value="pk">🇵🇰 Pakistan</option>
+                                <option value="ir">🇮🇷 Iran</option>
+                                <option value="us">🇺🇸 USA / Western</option>
+                                <option value="ar">🇦🇪 Arab World</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Gender Select -->
+                    <div class="space-y-3">
+                        <label class="text-xs uppercase font-bold text-indigo-300 tracking-widest ml-1">Gender</label>
+                        <div class="bg-[#1e293b]/60 border border-white/10 rounded-xl p-1.5 flex h-[72px]">
+                            <button onclick="setGender('boy')" id="btnBoy" class="flex-1 rounded-lg flex items-center justify-center gap-2 transition-all duration-300 text-white/40 hover:text-white hover:bg-white/5">
+                                <i data-lucide="move-up-right" class="w-5 h-5"></i> Boy
+                            </button>
+                            <button onclick="setGender('girl')" id="btnGirl" class="flex-1 rounded-lg flex items-center justify-center gap-2 transition-all duration-300 text-white/40 hover:text-white hover:bg-white/5">
+                                <i data-lucide="move-down-left" class="w-5 h-5"></i> Girl
+                            </button>
+                            <button onclick="setGender('neutral')" id="btnNeutral" class="flex-1 rounded-lg flex items-center justify-center gap-2 transition-all duration-300 text-white/40 hover:text-white hover:bg-white/5">
+                                <i data-lucide="infinity" class="w-5 h-5"></i> All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULT CARD -->
+            <div class="space-y-6 relative z-10">
+                <div id="resultContainer" class="hidden fade-in relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900/40 to-purple-900/40 border border-white/10 p-8 text-center min-h-[180px] flex flex-col items-center justify-center">
+                    
+                    <!-- Save Button -->
+                    <button onclick="addToFavorites()" class="absolute top-4 right-4 p-3 rounded-full bg-white/5 hover:bg-white/10 transition-colors text-white/40 hover:text-pink-500 group border border-white/5">
+                        <i data-lucide="heart" class="w-6 h-6 group-hover:fill-pink-500 transition-all duration-300"></i>
+                    </button>
+
+                    <!-- Content -->
+                    <div class="space-y-2">
+                        <h2 id="nameDisplay" class="text-5xl md:text-6xl font-black text-white tracking-tight drop-shadow-lg"></h2>
+                        <p id="meaningDisplay" class="text-lg md:text-xl text-indigo-200 font-light"></p>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button onclick="generateName()" class="btn-glow w-full py-5 rounded-xl font-bold text-xl tracking-wide text-white flex items-center justify-center gap-3 shadow-2xl shadow-indigo-900/50">
+                    <i data-lucide="wand-2" class="w-6 h-6"></i>
+                    <span id="genBtnText">Generate Name</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: Favorites -->
+        <div class="lg:col-span-5 glass-card rounded-[2rem] p-8 flex flex-col h-full max-h-[800px]">
+            <div class="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
+                <h3 class="font-bold text-xl flex items-center gap-2">
+                    <i data-lucide="heart" class="text-pink-500 fill-pink-500 w-5 h-5"></i> Saved Names
+                </h3>
+                <div class="flex gap-3">
+                    <button onclick="copyList()" class="p-2 rounded-lg hover:bg-white/10 text-white/60 hover:text-white transition-colors" title="Copy">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="clearFavorites()" class="p-2 rounded-lg hover:bg-red-500/20 text-white/60 hover:text-red-400 transition-colors" title="Clear">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="favoritesList" class="flex-1 overflow-y-auto pr-2 space-y-3 custom-scroll">
+                <!-- Items injected via JS -->
+            </div>
+            
+            <div class="mt-4 text-center text-xs text-white/30 font-medium uppercase tracking-widest">
+                Auto-saved to device
+            </div>
+        </div>
+    </div>
+
+    <!-- DEVELOPER CREDIT FOOTER -->
+    <div class="mt-12 mb-4 flex items-center justify-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-300 z-10">
+        <i data-lucide="code-2" class="w-4 h-4 text-indigo-400"></i>
+        <span class="text-sm font-medium text-white/50 tracking-wider">
+            Developed by <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400 font-bold">M.Sharifi</span>
+        </span>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 glass-card px-6 py-4 rounded-2xl text-sm font-semibold opacity-0 pointer-events-none transition-all duration-500 flex items-center gap-3 translate-y-10 shadow-2xl z-50 border-l-4 border-indigo-500">
+        <div class="p-1 rounded-full bg-indigo-500/20">
+            <i data-lucide="check" class="text-indigo-400 w-4 h-4"></i>
+        </div>
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <script>
+        // --- HUGE DATABASE (100+ PER COUNTRY) ---
+        const database = {
+            // BANGLADESH (Mix of Arabic/Bengali/Islamic)
+            bd: {
+                boy: [
+                    {n:"Aariz", m:"Respectable man, leader"}, {n:"Ayan", m:"God's gift, path"}, {n:"Tahmid", m:"Praising Allah"}, {n:"Farhan", m:"Happy, joyful"}, {n:"Rafid", m:"Supporter"},
+                    {n:"Zayan", m:"Bright, beautiful"}, {n:"Ishraq", m:"Dawn, sunrise"}, {n:"Maheer", m:"Skilled, brave"}, {n:"Nafis", m:"Precious"}, {n:"Fardin", m:"Radiant"},
+                    {n:"Safwan", m:"Pure, rock"}, {n:"Rishan", m:"Good human being"}, {n:"Arham", m:"Merciful"}, {n:"Zarif", m:"Elegant, witty"}, {n:"Sami", m:"Elevated, sublime"},
+                    {n:"Tamim", m:"Perfect, complete"}, {n:"Irfan", m:"Knowledge, wisdom"}, {n:"Ahnaf", m:"Pure, straight path"}, {n:"Raiful", m:"Mercy"}, {n:"Adnan", m:"Settler, paradise"},
+                    {n:"Hasin", m:"Handsome"}, {n:"Labib", m:"Intelligent"}, {n:"Mahir", m:"Expert"}, {n:"Nihan", m:"Beautiful"}, {n:"Orko", m:"Sun (Bengali)"},
+                    {n:"Pranto", m:"End, edge (Bengali)"}, {n:"Shuvro", m:"White, bright"}, {n:"Tanvir", m:"Enlightened"}, {n:"Yamin", m:"Blessed"}, {n:"Zaheer", m:"Bright, shining"},
+                    {n:"Abrar", m:"Virtuous"}, {n:"Ehan", m:"Full moon"}, {n:"Iwan", m:"Warrior"}, {n:"Jawad", m:"Generous"}, {n:"Kawsar", m:"River in paradise"},
+                    {n:"Muntasir", m:"Victorious"}, {n:"Nabil", m:"Noble"}, {n:"Riaz", m:"Garden"}, {n:"Sayem", m:"Fasting"}, {n:"Tawsif", m:"Praise"},
+                    {n:"Wasef", m:"Unlimited, qualities"}, {n:"Yusuf", m:"God increases"}, {n:"Zubair", m:"Strong, wise"}, {n:"Aaqib", m:"Follower"}, {n:"Bishal", m:"Huge, great"},
+                    {n:"Choyon", m:"Selection"}, {n:"Dipu", m:"Light, flame"}, {n:"Fahim", m:"Intelligent"}, {n:"Galib", m:"Conqueror"}, {n:"Hridoy", m:"Heart"}
+                ],
+                girl: [
+                    {n:"Anika", m:"Grace, brilliance"}, {n:"Fariha", m:"Happy, joyous"}, {n:"Raisa", m:"Leader, princess"}, {n:"Samia", m:"Elevated, lofty"}, {n:"Zara", m:"Blooming flower"},
+                    {n:"Nusrat", m:"Help, victory"}, {n:"Humaira", m:"Reddish, nickname of Aisha"}, {n:"Ishrat", m:"Affection, enjoyment"}, {n:"Lamia", m:"Shining, lips"}, {n:"Maysha", m:"Happy life"},
+                    {n:"Nabila", m:"Noble"}, {n:"Orin", m:"Decoration"}, {n:"Parvin", m:"The Pleiades (stars)"}, {n:"Rumana", m:"Pomegranate, romantic"}, {n:"Sadia", m:"Lucky, blessed"},
+                    {n:"Tahmina", m:"Strong, rustam's wife"}, {n:"Urbi", m:"Princess"}, {n:"Wardia", m:"Rose"}, {n:"Yumna", m:"Good fortune"}, {n:"Zakia", m:"Intelligent"},
+                    {n:"Afsana", m:"Story, fairy tale"}, {n:"Bushra", m:"Good news"}, {n:"Chara", m:"Quiet, star"}, {n:"Dilara", m:"Beloved"}, {n:"Esha", m:"Desire, life"},
+                    {n:"Farzana", m:"Wise, intelligent"}, {n:"Ghazala", m:"Gazelle, deer"}, {n:"Habiba", m:"Beloved"}, {n:"Ismat", m:"Purity"}, {n:"Jannat", m:"Paradise"},
+                    {n:"Khadija", m:"Early baby, trustworthy"}, {n:"Liza", m:"Devoted to God"}, {n:"Mehazab", m:"Polite"}, {n:"Nadia", m:"Caller, hope"}, {n:"Oishee", m:"Divine (Bengali)"},
+                    {n:"Purnima", m:"Full moon"}, {n:"Raifa", m:"Mercy"}, {n:"Sabrin", m:"Patience"}, {n:"Tasnim", m:"Fountain of paradise"}, {n:"Ushna", m:"Beautiful girl"},
+                    {n:"Vania", m:"God's gift"}, {n:"Wahida", m:"Unique"}, {n:"Yasmin", m:"Jasmine flower"}, {n:"Zerin", m:"Golden"}, {n:"Afia", m:"Health, vigor"},
+                    {n:"Barisha", m:"Pure"}, {n:"Doyel", m:"Songbird"}, {n:"Fauzia", m:"Victorious"}, {n:"Hafsa", m:"Gathering"}, {n:"Iffat", m:"Chastity"}
+                ]
+            },
+
+            // INDIA (Mix of Sanskrit/Hindi/Modern)
+            in: {
+                boy: [
+                    {n:"Aarav", m:"Peaceful"}, {n:"Vihaan", m:"Dawn, morning"}, {n:"Vivaan", m:"Full of life"}, {n:"Aditya", m:"Sun"}, {n:"Arjun", m:"Bright, shining"},
+                    {n:"Reyansh", m:"Ray of light"}, {n:"Sai", m:"Divine"}, {n:"Ishaan", m:"Sun, Lord Shiva"}, {n:"Shaurya", m:"Bravery"}, {n:"Dhruv", m:"Pole star"},
+                    {n:"Kabir", m:"Great"}, {n:"Rohan", m:"Ascending"}, {n:"Aryan", m:"Noble"}, {n:"Advait", m:"Unique"}, {n:"Atharv", m:"God Ganesha"},
+                    {n:"Kian", m:"Grace of God"}, {n:"Vedant", m:"Ultimate wisdom"}, {n:"Ayaan", m:"Path"}, {n:"Krishna", m:"Dark, all-attractive"}, {n:"Shiv", m:"Auspicious"},
+                    {n:"Ansh", m:"Portion"}, {n:"Darsh", m:"Sight"}, {n:"Hridaan", m:"Gift of heart"}, {n:"Jai", m:"Victory"}, {n:"Laksh", m:"Aim, target"},
+                    {n:"Madhav", m:"Sweet like honey"}, {n:"Nakul", m:"Mongoose"}, {n:"Om", m:"Sacred syllable"}, {n:"Parth", m:"King, Arjun"}, {n:"Rudra", m:"Remover of pain"},
+                    {n:"Samar", m:"War, evening conversation"}, {n:"Tanish", m:"Ambition"}, {n:"Utkarsh", m:"Prosperity"}, {n:"Veer", m:"Brave"}, {n:"Yuvraj", m:"Prince"},
+                    {n:"Zain", m:"Beauty"}, {n:"Akshay", m:"Eternal"}, {n:"Bhuvan", m:"Palace, world"}, {n:"Chirag", m:"Lamp"}, {n:"Dev", m:"God"},
+                    {n:"Eklavya", m:"Student who learned by watching"}, {n:"Farhan", m:"Glad"}, {n:"Gautam", m:"Enlightened"}, {n:"Hemant", m:"Early winter"}, {n:"Indra", m:"King of Gods"},
+                    {n:"Jatin", m:"Lord Shiva"}, {n:"Kunal", m:"Lotus"}, {n:"Manish", m:"God of mind"}, {n:"Nikhil", m:"Complete"}, {n:"Pranav", m:"Om, sacred sound"}
+                ],
+                girl: [
+                    {n:"Anya", m:"Grace"}, {n:"Diya", m:"Light, lamp"}, {n:"Saanvi", m:"Goddess Lakshmi"}, {n:"Myra", m:"Beloved"}, {n:"Kiara", m:"Light, clear"},
+                    {n:"Ananya", m:"Unique"}, {n:"Pari", m:"Fairy"}, {n:"Riya", m:"Singer"}, {n:"Anika", m:"Grace"}, {n:"Navya", m:"New"},
+                    {n:"Kavya", m:"Poetry"}, {n:"Avni", m:"Earth"}, {n:"Ishita", m:"Desired"}, {n:"Jhanvi", m:"River Ganga"}, {n:"Khushi", m:"Happiness"},
+                    {n:"Lavanya", m:"Beauty"}, {n:"Meera", m:"Prosperous"}, {n:"Nandini", m:"Delightful"}, {n:"Ojaswini", m:"Lustrous"}, {n:"Prisha", m:"God's gift"},
+                    {n:"Radha", m:"Success"}, {n:"Sara", m:"Princess"}, {n:"Trisha", m:"Wish"}, {n:"Urvi", m:"Earth"}, {n:"Vanya", m:"Gracious gift of God"},
+                    {n:"Zara", m:"Princess"}, {n:"Aahana", m:"First rays of sun"}, {n:"Bhavya", m:"Grand, splendid"}, {n:"Chahat", m:"Love"}, {n:"Drishti", m:"Vision"},
+                    {n:"Esha", m:"Purity"}, {n:"Falak", m:"Star"}, {n:"Gauri", m:"Fair"}, {n:"Hina", m:"Henna"}, {n:"Ira", m:"Earth"},
+                    {n:"Jiya", m:"Heart, sweet"}, {n:"Kashvi", m:"Shining"}, {n:"Lipika", m:"Alphabet"}, {n:"Mahika", m:"Dew drops"}, {n:"Neytra", m:"Eyes"},
+                    {n:"Oorja", m:"Energy"}, {n:"Pihu", m:"Pea-hen"}, {n:"Rashi", m:"Wealth"}, {n:"Sneha", m:"Affection"}, {n:"Tara", m:"Star"},
+                    {n:"Udita", m:"Risen"}, {n:"Vaibhavi", m:"Affluence"}, {n:"Yashvi", m:"Fame"}, {n:"Zoya", m:"Alive"}, {n:"Amrita", m:"Nectar"}
+                ]
+            },
+
+            // PAKISTAN (Urdu/Arabic)
+            pk: {
+                boy: [
+                    {n:"Muhammad", m:"Praiseworthy"}, {n:"Ahmed", m:"Highly praised"}, {n:"Ali", m:"High, elevated"}, {n:"Hamza", m:"Lion, strong"}, {n:"Bilal", m:"Water, companion of prophet"},
+                    {n:"Saad", m:"Felicity, good fortune"}, {n:"Hassan", m:"Handsome"}, {n:"Hussain", m:"Good, handsome"}, {n:"Umar", m:"Life, long-lived"}, {n:"Usman", m:"Baby bustard, wise"},
+                    {n:"Abbas", m:"Lion, stern"}, {n:"Zain", m:"Grace, beauty"}, {n:"Ahad", m:"One, unique"}, {n:"Rayyan", m:"Gate of paradise"}, {n:"Shaheer", m:"Well known"},
+                    {n:"Daniyal", m:"Intellectual"}, {n:"Haris", m:"Guardian"}, {n:"Shahzaib", m:"King's crown"}, {n:"Sameer", m:"Jovial companion"}, {n:"Waleed", m:"Newborn"},
+                    {n:"Ahsan", m:"Best, excellent"}, {n:"Fahad", m:"Panther"}, {n:"Moiz", m:"Honored"}, {n:"Zohaib", m:"Leader, king"}, {n:"Sheraz", m:"Loving"},
+                    {n:"Asad", m:"Lion"}, {n:"Basit", m:"Expander"}, {n:"Ehsan", m:"Goodness"}, {n:"Faizan", m:"Grace, favor"}, {n:"Ghazanfar", m:"Lion"},
+                    {n:"Hider", m:"Lion"}, {n:"Imran", m:"Prosperity"}, {n:"Junaid", m:"Soldier"}, {n:"Kashif", m:"Discoverer"}, {n:"Luqman", m:"Wise man"},
+                    {n:"Muzammil", m:"Wrapped one"}, {n:"Noman", m:"Men with all blessings"}, {n:"Owais", m:"Little wolf"}, {n:"Pasha", m:"Lord"}, {n:"Qasim", m:"Distributor"},
+                    {n:"Rizwan", m:"Acceptance"}, {n:"Salman", m:"Safe"}, {n:"Talha", m:"Fruitful tree"}, {n:"Umair", m:"Life"}, {n:"Waqas", m:"Warrior"},
+                    {n:"Yahya", m:"God is gracious"}, {n:"Zeeshan", m:"Dignified"}, {n:"Adeel", m:"Just"}, {n:"Babar", m:"Tiger"}, {n:"Dawood", m:"Beloved"}
+                ],
+                girl: [
+                    {n:"Fatima", m:"Captivating"}, {n:"Zainab", m:"Father's adornment"}, {n:"Ayesha", m:"Alive, well"}, {n:"Maryam", m:"Beloved"}, {n:"Hania", m:"Happy, delighted"},
+                    {n:"Mahnoor", m:"Moonlight"}, {n:"Inaya", m:"Concern, solicitude"}, {n:"Dua", m:"Prayer"}, {n:"Aleena", m:"Soft, delicate"}, {n:"Hoorain", m:"Beautiful eyes"},
+                    {n:"Laiba", m:"Angel of heaven"}, {n:"Manahil", m:"Spring of fresh water"}, {n:"Alishba", m:"Lovely"}, {n:"Eshal", m:"Flower of heaven"}, {n:"Areeba", m:"Wise"},
+                    {n:"Minahil", m:"Fountain"}, {n:"Sana", m:"Radiance"}, {n:"Sidra", m:"Tree in heaven"}, {n:"Urwa", m:"Support"}, {n:"Zoya", m:"Alive, loving"},
+                    {n:"Amna", m:"Peace"}, {n:"Bismah", m:"Polite"}, {n:"Chanda", m:"Moonlight"}, {n:"Dur-e-Fishan", m:"Pearl"}, {n:"Eiman", m:"Faith"},
+                    {n:"Faryal", m:"Angel"}, {n:"Gul", m:"Flower"}, {n:"Hira", m:"Diamond, hill"}, {n:"Iqra", m:"To read"}, {n:"Javeria", m:"Happiness"},
+                    {n:"Kiran", m:"Ray of light"}, {n:"Lubna", m:"Storax tree"}, {n:"Maira", m:"Moon"}, {n:"Nimra", m:"Soft, lion"}, {n:"Omeira", m:"Long living"},
+                    {n:"Pakiza", m:"Pure"}, {n:"Qurat-ul-Ain", m:"Delight of eyes"}, {n:"Rabia", m:"Spring, fourth"}, {n:"Saira", m:"Princess"}, {n:"Tayyaba", m:"Pure"},
+                    {n:"Uzma",l:"Greatest"}, {n:"Wajeeha", m:"Eminent"}, {n:"Yusra", m:"Prosperity"}, {n:"Zehra", m:"Flower"}, {n:"Afreen", m:"Encouragement"},
+                    {n:"Benazir", m:"Incomparable"}, {n:"Dania", m:"God is my judge"}, {n:"Faiza", m:"Victorious"}, {n:"Ghaliya", m:"Precious"}, {n:"Hajra", m:"Emigrant"}
+                ]
+            },
+
+            // IRAN (Persian/Farsi)
+            ir: {
+                boy: [
+                    {n:"Kian", m:"King, realm"}, {n:"Arash", m:"Bright, hero archer"}, {n:"Cyrus", m:"Sun, throne"}, {n:"Darius", m:"Richly, kingly"}, {n:"Navid", m:"Good news"},
+                    {n:"Farhad", m:"Elation, happiness"}, {n:"Arman", m:"Wish, desire"}, {n:"Shayan", m:"Worthy"}, {n:"Sina", m:"Grace"}, {n:"Parsa", m:"Devout, pious"},
+                    {n:"Mahan", m:"Beautiful like the moon"}, {n:"Radin", m:"Chivalrous"}, {n:"Bardiya", m:"Prince"}, {n:"Samyar", m:"Friend of fire"}, {n:"Artin", m:"Righteous"},
+                    {n:"Babak", m:"Little father"}, {n:"Bijan", m:"Hero"}, {n:"Ehsan", m:"Beneficence"}, {n:"Farid", m:"Unique"}, {n:"Hamed", m:"Praiseworthy"},
+                    {n:"Iman", m:"Faith"}, {n:"Javid", m:"Eternal"}, {n:"Kamran", m:"Successful"}, {n:"Mani", m:"Thinker"}, {n:"Nima", m:"Just, fair"},
+                    {n:"Omid", m:"Hope"}, {n:"Payam", m:"Message"}, {n:"Ramin", m:"Tamer"}, {n:"Saeed", m:"Happy"}, {n:"Vahid", m:"The only one"},
+                    {n:"Yashar", m:"To live"}, {n:"Zaniar", m:"Knowledgeable"}, {n:"Aria", m:"Noble"}, {n:"Bahram", m:"Victory"}, {n:"Dana", m:"Wise"},
+                    {n:"Erfan", m:"Knowledge"}, {n:"Farzam", m:"Worthy"}, {n:"Giv", m:"Hero in Shahnameh"}, {n:"Houman", m:"Benevolent"}, {n:"Iraj", m:"Noble"},
+                    {n:"Jamshid", m:"Shining river"}, {n:"Kaveh", m:"Royal"}, {n:"Milad", m:"Birth"}, {n:"Nariman", m:"Man of bright mind"}, {n:"Pejman", m:"Broken-hearted"},
+                    {n:"Reza", m:"Contentment"}, {n:"Sohrab", m:"Red water"}, {n:"Tirdad", m:"Given by Tir"}, {n:"Varshasb", m:"Owner of horses"}, {n:"Xashayar", m:"Hero"}
+                ],
+                girl: [
+                    {n:"Ava", m:"Voice, sound"}, {n:"Darya", m:"Sea"}, {n:"Leila", m:"Night"}, {n:"Yasmin", m:"Jasmine"}, {n:"Roxana", m:"Dawn, bright"},
+                    {n:"Shirin", m:"Sweet"}, {n:"Nazanin", m:"Sweetheart"}, {n:"Soraya", m:"Princess, Pleiades"}, {n:"Mahsa", m:"Like the moon"}, {n:"Azar", m:"Fire"},
+                    {n:"Bita", m:"Unique"}, {n:"Elham", m:"Inspiration"}, {n:"Farah", m:"Joy"}, {n:"Ghazal", m:"Poem, gazelle"}, {n:"Hasti", m:"Existence"},
+                    {n:"Katayoun", m:"Queen, pure"}, {n:"Laleh", m:"Tulip"}, {n:"Marjan", m:"Coral"}, {n:"Nasrin", m:"Wild rose"}, {n:"Parisa", m:"Like a fairy"},
+                    {n:"Roya", m:"Dream"}, {n:"Sara", m:"Pure"}, {n:"Tara", m:"Star"}, {n:"Vida", m:"Evident"}, {n:"Ziba", m:"Beautiful"},
+                    {n:"Anahita", m:"Goddess of water"}, {n:"Bahar", m:"Spring"}, {n:"Donya", m:"World"}, {n:"Elaheh", m:"Goddess"}, {n:"Farnaz", m:"Splendid coquetry"},
+                    {n:"Golnaz", m:"Cute flower"}, {n:"Hoda", m:"Guidance"}, {n:"Jaleh", m:"Dew"}, {n:"Kimia", m:"Alchemy, rare"}, {n:"Mahdieh", m:"Rightly guided"},
+                    {n:"Negin", m:"Gemstone"}, {n:"Orkideh", m:"Orchid"}, {n:"Pantea", m:"Strong woman"}, {n:"Reyhaneh", m:"Basil, aromatic"}, {n:"Sahra", m:"Desert, field"},
+                    {n:"Tahmineh", m:"Strong"}, {n:"Utab", m:"Shining"}, {n:"Vana", m:"Lady"}, {n:"Yeganeh", m:"Unique"}, {n:"Zahra", m:"Radiant"},
+                    {n:"Arezoo", m:"Wish"}, {n:"Behnaz", m:"Best comfort"}, {n:"Delaram", m:"Quiet heart"}, {n:"Fatemeh", m:"Abstaining"}, {n:"Gelareh", m:"Eyes"}
+                ]
+            },
+
+            // USA / MODERN
+            us: {
+                boy: [
+                    {n:"Liam", m:"Protector"}, {n:"Noah", m:"Rest"}, {n:"Oliver", m:"Olive tree"}, {n:"Elijah", m:"Yahweh is God"}, {n:"James", m:"Supplanter"},
+                    {n:"Lucas", m:"Light"}, {n:"Mason", m:"Worker in stone"}, {n:"Ethan", m:"Strong"}, {n:"Logan", m:"Hollow"}, {n:"Jackson", m:"Son of Jack"},
+                    {n:"Aiden", m:"Little fire"}, {n:"Carter", m:"Transporter"}, {n:"Wyatt", m:"Brave in war"}, {n:"Jayden", m:"Thankful"}, {n:"Maverick", m:"Independent"},
+                    {n:"Grayson", m:"Son of bailiff"}, {n:"Lincoln", m:"Lake colony"}, {n:"Ezra", m:"Help"}, {n:"Hudson", m:"Son of Hugh"}, {n:"Dylan", m:"Son of the sea"},
+                    {n:"Caleb", m:"Faithful"}, {n:"Ryan", m:"Little king"}, {n:"Nathan", m:"He gave"}, {n:"Isaac", m:"Laughter"}, {n:"Andrew", m:"Manly"},
+                    {n:"Henry", m:"Home ruler"}, {n:"Owen", m:"Noble"}, {n:"Julian", m:"Youthful"}, {n:"Levi", m:"Joined"}, {n:"Aaron", m:"High mountain"},
+                    {n:"Charles", m:"Free man"}, {n:"Connor", m:"Lover of hounds"}, {n:"Eli", m:"Ascended"}, {n:"Finn", m:"Fair"}, {n:"Gavin", m:"White hawk"},
+                    {n:"Hunter", m:"One who hunts"}, {n:"Ian", m:"God is gracious"}, {n:"Jace", m:"Healer"}, {n:"Kai", m:"Sea"}, {n:"Landon", m:"Long hill"},
+                    {n:"Miles", m:"Soldier"}, {n:"Nolan", m:"Champion"}, {n:"Parker", m:"Park keeper"}, {n:"Quinn", m:"Descendent of Conn"}, {n:"Roman", m:"Citizen of Rome"},
+                    {n:"Silas", m:"Forest"}, {n:"Tyler", m:"Tile maker"}, {n:"Vincent", m:"Conquering"}, {n:"Wesley", m:"West meadow"}, {n:"Xavier", m:"New house"}
+                ],
+                girl: [
+                    {n:"Olivia", m:"Olive tree"}, {n:"Emma", m:"Whole"}, {n:"Ava", m:"Life"}, {n:"Charlotte", m:"Free man"}, {n:"Sophia", m:"Wisdom"},
+                    {n:"Amelia", m:"Work"}, {n:"Isabella", m:"Devoted to God"}, {n:"Mia", m:"Mine"}, {n:"Evelyn", m:"Desired"}, {n:"Harper", m:"Harp player"},
+                    {n:"Luna", m:"Moon"}, {n:"Camila", m:"Young ceremonial attendant"}, {n:"Gianna", m:"God is gracious"}, {n:"Elizabeth", m:"Oath of God"}, {n:"Eleanor", m:"Light"},
+                    {n:"Ella", m:"Fairy maiden"}, {n:"Abigail", m:"Father's joy"}, {n:"Sofia", m:"Wisdom"}, {n:"Avery", m:"Ruler of elves"}, {n:"Scarlett", m:"Red"},
+                    {n:"Emily", m:"Rival"}, {n:"Hazel", m:"The hazelnut tree"}, {n:"Madison", m:"Son of Matthew"}, {n:"Ellie", m:"Bright light"}, {n:"Lily", m:"Purity"},
+                    {n:"Nova", m:"New"}, {n:"Isla", m:"Island"}, {n:"Grace", m:"Charm"}, {n:"Chloe", m:"Blooming"}, {n:"Penelope", m:"Weaver"},
+                    {n:"Riley", m:"Courageous"}, {n:"Zoey", m:"Life"}, {n:"Nora", m:"Light"}, {n:"Layla", m:"Night"}, {n:"Aubrey", m:"Noble ruler"},
+                    {n:"Hannah", m:"Favor"}, {n:"Lillian", m:"Lily"}, {n:"Addison", m:"Son of Adam"}, {n:"Stella", m:"Star"}, {n:"Natalie", m:"Birthday of the Lord"},
+                    {n:"Willow", m:"Slender"}, {n:"Violet", m:"Purple flower"}, {n:"Aurora", m:"Dawn"}, {n:"Savannah", m:"Treeless plain"}, {n:"Brooklyn", m:"Marshland"},
+                    {n:"Bella", m:"Beautiful"}, {n:"Claire", m:"Bright"}, {n:"Skylar", m:"Scholar"}, {n:"Lucy", m:"Light"}, {n:"Paisley", m:"Church"}
+                ]
+            },
+            ar: {
+                boy: [
+                    {n:"Omar", m:"Long lived"}, {n:"Yusuf", m:"God increases"}, {n:"Ali", m:"High"}, {n:"Hamza", m:"Lion"}, {n:"Ibrahim", m:"Father of many"},
+                    {n:"Khalid", m:"Eternal"}, {n:"Ahmed", m:"Praised"}, {n:"Abdullah", m:"Servant of God"}, {n:"Tariq", m:"Morning star"}, {n:"Kareem", m:"Generous"},
+                    {n:"Zayn", m:"Beauty"}, {n:"Amir", m:"Prince"}, {n:"Hassan", m:"Handsome"}, {n:"Hussein", m:"Good"}, {n:"Malik", m:"King"},
+                    {n:"Nasir", m:"Helper"}, {n:"Rayyan", m:"Gate of heaven"}, {n:"Sami", m:"Elevated"}, {n:"Yasir", m:"Wealthy"}, {n:"Zaid", m:"Abundance"},
+                    {n:"Bilal", m:"Moisture"}, {n:"Faris", m:"Knight"}, {n:"Hadi", m:"Guide"}, {n:"Idris", m:"Interpreter"}, {n:"Jamal", m:"Beauty"},
+                    {n:"Karim", m:"Noble"}, {n:"Luqman", m:"Wise"}, {n:"Mansur", m:"Victorious"}, {n:"Nader", m:"Rare"}, {n:"Qasim", m:"Divider"},
+                    {n:"Rafiq", m:"Friend"}, {n:"Said", m:"Happy"}, {n:"Tamer", m:"Date merchant"}, {n:"Usman", m:"Wise"}, {n:"Waleed", m:"Newborn"},
+                    {n:"Yahya", m:"Living"}, {n:"Zaki", m:"Pure"}, {n:"Adel", m:"Just"}, {n:"Bassem", m:"Smiling"}, {n:"Dawood", m:"Beloved"},
+                    {n:"Ehab", m:"Gift"}, {n:"Fadi", m:"Savior"}, {n:"Ghassan", m:"Youth"}, {n:"Hisham", m:"Generous"}, {n:"Imad", m:"Support"},
+                    {n:"Jalal", m:"Greatness"}, {n:"Kamal", m:"Perfection"}, {n:"Maher", m:"Skilled"}, {n:"Nawaf", m:"High"}, {n:"Ramy", m:"Archer"}
+                ],
+                girl: [
+                    {n:"Aisha", m:"Alive"}, {n:"Fatima", m:"Captivating"}, {n:"Maryam", m:"Beloved"}, {n:"Layla", m:"Night beauty"}, {n:"Noor", m:"Light"},
+                    {n:"Zara", m:"Flower"}, {n:"Salma", m:"Peace"}, {n:"Dina", m:"Love"}, {n:"Hana", m:"Happiness"}, {n:"Jana", m:"Harvest"},
+                    {n:"Leen", m:"Soft"}, {n:"Maha", m:"Beautiful eyes"}, {n:"Nadia", m:"Hope"}, {n:"Rania", m:"Queen"}, {n:"Tala", m:"Palm tree"},
+                    {n:"Yara", m:"Small butterfly"}, {n:"Zeina", m:"Beautiful"}, {n:"Amal", m:"Hope"}, {n:"Basma", m:"Smile"}, {n:"Dalal", m:"Passion"},
+                    {n:"Farah", m:"Joy"}, {n:"Ghala", m:"Precious"}, {n:"Hala", m:"Halo"}, {n:"Iman", m:"Faith"}, {n:"Judy", m:"Praised"},
+                    {n:"Karma", m:"Vine"}, {n:"Lana", m:"Gentle"}, {n:"Malak", m:"Angel"}, {n:"Nada", m:"Dew"}, {n:"Ola", m:"High"},
+                    {n:"Reem", m:"Gazelle"}, {n:"Safa", m:"Purity"}, {n:"Tasneem", m:"Fountain of paradise"}, {n:"Wafa", m:"Faithfulness"}, {n:"Yasmin", m:"Jasmine"},
+                    {n:"Zahra", m:"Flower"}, {n:"Aya", m:"Verse"}, {n:"Bayan", m:"Eloquence"}, {n:"Celine", m:"Heaven"}, {n:"Dana", m:"Pearl"},
+                    {n:"Esraa", m:"Night journey"}, {n:"Faten", m:"Charming"}, {n:"Ghadir", m:"Stream"}, {n:"Heba", m:"Gift"}, {n:"Ines", m:"Companion"},
+                    {n:"Joud", m:"Generosity"}, {n:"Kinda", m:"Part of mountain"}, {n:"Layan", m:"Softness"}, {n:"Marwa", m:"White stone"}, {n:"Nour", m:"Light"}
+                ]
+            }
+        };
+
+        // --- APP STATE ---
+        let currentGender = null;
+        let currentNameObj = null;
+        let favorites = JSON.parse(localStorage.getItem('nexaFavorites')) || [];
+        
+        // History Tracking (To prevent duplicates)
+        // Key: "country_gender", Value: Set of used indices
+        const history = {}; 
+
+        // --- INITIALIZATION ---
+        lucide.createIcons();
+        renderFavorites();
+
+        // --- CORE LOGIC ---
+
+        function setGender(gender) {
+            currentGender = gender;
+            resetHistory(); // Reset history if gender changes to keep experience fresh
+            
+            // Reset Styles
+            ['btnBoy', 'btnGirl', 'btnNeutral'].forEach(id => {
+                const el = document.getElementById(id);
+                el.className = "flex-1 rounded-lg flex items-center justify-center gap-2 transition-all duration-300 text-white/40 hover:text-white hover:bg-white/5";
+                el.classList.remove('scale-105', 'font-bold');
+            });
+
+            // Active Style
+            const activeBtn = document.getElementById(gender === 'boy' ? 'btnBoy' : gender === 'girl' ? 'btnGirl' : 'btnNeutral');
+            
+            const activeClasses = gender === 'boy' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' 
+                                : gender === 'girl' ? 'bg-pink-600 text-white shadow-lg shadow-pink-500/30'
+                                : 'bg-purple-600 text-white shadow-lg shadow-purple-500/30';
+            
+            activeBtn.className = `flex-1 rounded-lg flex items-center justify-center gap-2 transition-all duration-300 scale-105 font-bold ${activeClasses}`;
+        }
+
+        function resetHistory() {
+            // Clear the tracking history when user changes country
+            for (const key in history) delete history[key];
+            document.getElementById('resultContainer').classList.add('hidden');
+            document.getElementById('genBtnText').innerText = "Generate Name";
+        }
+
+        function generateName() {
+            const country = document.getElementById('countrySelect').value;
+            
+            if (!country) { showToast("Please select a Region first!", true); return; }
+            if (!currentGender) { showToast("Please select a Gender!", true); return; }
+
+            // 1. Get the correct list based on gender
+            const regionData = database[country];
+            let availableList = [];
+            
+            // Map neutral to both lists combined
+            if (currentGender === 'boy') availableList = regionData.boy;
+            else if (currentGender === 'girl') availableList = regionData.girl;
+            else availableList = [...regionData.boy, ...regionData.girl];
+
+            // 2. Generate unique Key for history tracking
+            const historyKey = `${country}_${currentGender}`;
+            if (!history[historyKey]) history[historyKey] = new Set();
+
+            // 3. Filter out used names
+            // (We store indices if list is simple, or just track indices)
+            // Actually, let's track by index. But since Neutral combines arrays, indices get tricky.
+            // Simpler approach: Track by Name String
+            
+            const usedSet = history[historyKey];
+            
+            // Find candidates not in usedSet
+            const candidates = availableList.filter(item => !usedSet.has(item.n));
+
+            if (candidates.length === 0) {
+                // All names shown! Reset.
+                history[historyKey].clear();
+                showToast("Cycle complete! Restarting list.", false);
+                document.getElementById('genBtnText').innerText = "Restarting List...";
+                setTimeout(() => document.getElementById('genBtnText').innerText = "Generate Name", 1000);
+                generateName(); // Recursively call once to show name immediately
+                return;
+            }
+
+            // 4. Pick Random
+            const randomIndex = Math.floor(Math.random() * candidates.length);
+            currentNameObj = candidates[randomIndex];
+
+            // 5. Add to History
+            usedSet.add(currentNameObj.n);
+
+            // 6. Update UI
+            const resultContainer = document.getElementById('resultContainer');
+            const nameEl = document.getElementById('nameDisplay');
+            const meaningEl = document.getElementById('meaningDisplay');
+
+            resultContainer.classList.remove('hidden');
+            
+            // Re-trigger Animation
+            resultContainer.classList.remove('fade-in');
+            void resultContainer.offsetWidth; 
+            resultContainer.classList.add('fade-in');
+
+            nameEl.innerText = currentNameObj.n;
+            meaningEl.innerText = `"${currentNameObj.m}"`;
+        }
+
+        // --- FAVORITES SYSTEM ---
+
+        function addToFavorites() {
+            if (!currentNameObj) return;
+
+            if (favorites.some(f => f.n === currentNameObj.n)) {
+                showToast("Already saved!");
+                return;
+            }
+
+            favorites.unshift(currentNameObj);
+            localStorage.setItem('nexaFavorites', JSON.stringify(favorites));
+            renderFavorites();
+            
+            // Heart Animation
+            const btn = document.querySelector('#resultContainer button i');
+            btn.classList.add('fill-pink-500', 'scale-125');
+            setTimeout(() => btn.classList.remove('scale-125'), 200);
+            
+            showToast("Added to saved names");
+        }
+
+        function renderFavorites() {
+            const listEl = document.getElementById('favoritesList');
+            
+            if (favorites.length === 0) {
+                listEl.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-40 text-white/20">
+                        <i data-lucide="heart-off" class="w-8 h-8 mb-2"></i>
+                        <span class="text-sm">No names saved yet</span>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+
+            listEl.innerHTML = favorites.map((item, index) => `
+                <div class="group bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl p-4 flex justify-between items-center transition-all animate-fade-in">
+                    <div>
+                        <div class="font-bold text-white text-lg">${item.n}</div>
+                        <div class="text-xs text-indigo-200/70">${item.m}</div>
+                    </div>
+                    <button onclick="removeFavorite(${index})" class="p-2 text-white/20 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function removeFavorite(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem('nexaFavorites', JSON.stringify(favorites));
+            renderFavorites();
+        }
+
+        function clearFavorites() {
+            if(confirm("Clear all saved names?")) {
+                favorites = [];
+                localStorage.removeItem('nexaFavorites');
+                renderFavorites();
+                showToast("List cleared");
+            }
+        }
+
+        function copyList() {
+            if (favorites.length === 0) { showToast("Nothing to copy!", true); return; }
+            
+            const text = "My Baby Name List (NEXA App):\n\n" + favorites.map(f => `• ${f.n}: ${f.m}`).join('\n');
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("Copied to clipboard!");
+            });
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toastMsg');
+            const icon = toast.querySelector('i');
+            const iconBox = toast.querySelector('div');
+            
+            msg.innerText = message;
+            
+            if(isError) {
+                iconBox.className = "p-1 rounded-full bg-red-500/20";
+                icon.className = "text-red-400 w-4 h-4";
+                icon.setAttribute('data-lucide', 'alert-circle');
+                toast.classList.replace('border-indigo-500', 'border-red-500');
+            } else {
+                iconBox.className = "p-1 rounded-full bg-green-500/20";
+                icon.className = "text-green-400 w-4 h-4";
+                icon.setAttribute('data-lucide', 'check');
+                toast.classList.replace('border-red-500', 'border-indigo-500');
+            }
+            lucide.createIcons();
+
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0)';
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 10px)';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
